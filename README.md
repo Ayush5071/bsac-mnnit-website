@@ -1,36 +1,25 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# BSAC · Business Strategy and Analytics Club, MNNIT Allahabad
 
-## Getting Started
+The club's website. Next.js 16 (App Router) + Tailwind CSS v4, JavaScript.
 
-First, run the development server:
+## Run it
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev      # http://localhost:3000
+npm run build && npm start   # production
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Edit content
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+Nearly all text, team members, events and form links live in **`lib/content.js`**:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- `team`: add `role` or swap names and LinkedIn URLs here.
+- `events`: each event has its copy, facts, poster and Google Form (`form("<form id>")` builds both the embed URL and the normal link).
+- `nexaura.date`: drives the countdown. After this date the "live" strip and countdown switch to a wrapped state and registration buttons show "Registration closed".
 
-## Learn More
+Posters live in `public/events/`, logos in `public/brand/`.
 
-To learn more about Next.js, take a look at the following resources:
+## Registration forms
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Forms are embedded inline (`components/EventRegister.js`) with an "open in new tab" fallback. The current forms require a Google sign-in, so visitors who are not signed in see Google's sign-in screen inside the embed. To let everyone fill them in on the page, open each form in Google Forms → **Settings → Responses** and turn off "Restrict to users in … and its trusted organisations", and set "Collect email addresses" to **Responder input** rather than Verified.

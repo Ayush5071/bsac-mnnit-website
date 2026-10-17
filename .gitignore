@@ -39,3 +39,11 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# AI tooling: Impeccable design skill and Claude / agent files
+.impeccable/
+PRODUCT.md
+DESIGN.md
+.claude/
+CLAUDE.md
+AGENTS.md
