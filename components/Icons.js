@@ -128,3 +128,137 @@ export function Close(props) {
     </svg>
   );
 }
+
+export function Play(props) {
+  return (
+    <svg {...base} {...props}>
+      <rect x="3" y="5" width="18" height="14" rx="3.5" />
+      <path d="M10.2 9.2v5.6l4.8-2.8-4.8-2.8Z" />
+    </svg>
+  );
+}
+
+export function Book(props) {
+  return (
+    <svg {...base} {...props}>
+      <path d="M4 5.5c2.8-1 5.6-1 8 .8 2.4-1.8 5.2-1.8 8-.8v13c-2.8-1-5.6-1-8 .8-2.4-1.8-5.2-1.8-8-.8v-13Z" />
+      <path d="M12 6.3v13" />
+    </svg>
+  );
+}
+
+export function Star(props) {
+  return (
+    <svg {...base} {...props}>
+      <path d="m12 3.8 2.5 5.1 5.6.8-4 3.9 1 5.6-5.1-2.7-5 2.7.9-5.6-4-3.9 5.6-.8L12 3.8Z" />
+    </svg>
+  );
+}
+
+export function Search(props) {
+  return (
+    <svg {...base} {...props}>
+      <circle cx="10.5" cy="10.5" r="6.5" />
+      <path d="m15.5 15.5 4.5 4.5" />
+    </svg>
+  );
+}
+
+export function Copy(props) {
+  return (
+    <svg {...base} {...props}>
+      <rect x="8.5" y="8.5" width="11.5" height="11.5" rx="2" />
+      <path d="M15.5 8.5V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v7.5a2 2 0 0 0 2 2h2.5" />
+    </svg>
+  );
+}
+
+export function Check(props) {
+  return (
+    <svg {...base} {...props}>
+      <path d="M4.5 12.5c2 1.6 3.5 3.3 5 5.2C12.6 12.4 16 8.3 19.5 5" />
+    </svg>
+  );
+}
+
+export function ChevronDown(props) {
+  return (
+    <svg {...base} {...props}>
+      <path d="m6 9.5 6 6 6-6" />
+    </svg>
+  );
+}
+
+export function ArrowUp(props) {
+  return (
+    <svg {...base} {...props}>
+      <path d="M12 20V5" />
+      <path d="M6.5 10.5 12 5l5.5 5.5" />
+    </svg>
+  );
+}
+
+export function ArrowLeft(props) {
+  return (
+    <svg {...base} {...props}>
+      <path d="M20 12H5" />
+      <path d="M10.5 6.5 5 12l5.5 5.5" />
+    </svg>
+  );
+}
+
+export function Download(props) {
+  return (
+    <svg {...base} {...props}>
+      <path d="M12 4v11" />
+      <path d="m7 10.5 5 5 5-5" />
+      <path d="M4.5 19.5h15" />
+    </svg>
+  );
+}
+
+export function Upload(props) {
+  return (
+    <svg {...base} {...props}>
+      <path d="M12 16V5" />
+      <path d="m7 9.5 5-5 5 5" />
+      <path d="M4.5 19.5h15" />
+    </svg>
+  );
+}
+
+export function Reset(props) {
+  return (
+    <svg {...base} {...props}>
+      <path d="M4.5 12a7.5 7.5 0 1 0 2.4-5.5" />
+      <path d="M4.5 4.5v4h4" />
+    </svg>
+  );
+}
+
+export function FileText(props) {
+  return (
+    <svg {...base} {...props}>
+      <path d="M14 3.5H7a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8.5l-5-5Z" />
+      <path d="M14 3.5v5h5M8.5 13h7M8.5 16.5h5" />
+    </svg>
+  );
+}
+
+export function ListIcon(props) {
+  return (
+    <svg {...base} {...props}>
+      <path d="M9 6.5h11M9 12h11M9 17.5h11" />
+      <path d="M4.5 6.5h.01M4.5 12h.01M4.5 17.5h.01" strokeWidth="2.6" />
+    </svg>
+  );
+}
+
+export function Flag(props) {
+  return (
+    <svg {...base} {...props}>
+      <path d="M5.5 21V4" />
+      <path d="M5.5 4.5c4-2 7 2 13 0v9c-6 2-9-2-13 0" />
+    </svg>
+  );
+}

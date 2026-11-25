@@ -12,7 +12,7 @@ export default function LiveCta({ className, dotClassName, live, over }) {
   const isOver = state?.phase === "over";
   return (
     <a
-      href={isOver ? club.socials.instagram : "#events"}
+      href={isOver ? club.socials.instagram : "/#events"}
       className={className}
       {...(isOver ? { target: "_blank", rel: "noopener noreferrer" } : {})}
     >

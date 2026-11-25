@@ -18,6 +18,7 @@
   --font-sans: var(--font-archivo), "Helvetica Neue", Arial, sans-serif;
   --font-cond: var(--font-barlow), "Arial Narrow", sans-serif;
   --font-hand: var(--font-kalam), "Segoe Print", cursive;
+  --font-mono: ui-monospace, "SFMono-Regular", "Cascadia Code", Menlo, Consolas, monospace;
 
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-pen: cubic-bezier(0.65, 0, 0.35, 1);
@@ -200,7 +201,42 @@ a {
   background-size: 100% 0.32em;
 }
 
+/* ---------- Roadmaps ---------- */
+/* Anchors land just below the sticky roadmap toolbar
+   (html scroll-padding already clears the fixed header). */
+.roadmap-anchor,
+.roadmap-item {
+  scroll-margin-top: 120px;
+}
+@media (min-width: 1024px) {
+  .roadmap-anchor,
+  .roadmap-item {
+    scroll-margin-top: 84px;
+  }
+}
+.roadmap-item:hover {
+  background-color: rgb(236 140 32 / 0.06);
+}
+.roadmap-item[data-done] {
+  background-color: rgb(17 17 17 / 0.025);
+}
+@keyframes flash {
+  0%, 30% { background-color: rgb(236 140 32 / 0.35); }
+  100% { background-color: transparent; }
+}
+.roadmap-item.is-flash {
+  animation: flash 1.8s var(--ease-out-expo);
+}
+@keyframes slide-in {
+  from { transform: translateX(-100%); }
+  to { transform: none; }
+}
+.slide-in {
+  animation: slide-in 320ms var(--ease-out-expo) both;
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .roadmap-item.is-flash, .slide-in { animation: none; }
   html { scroll-behavior: auto; }
   .draw-now, .appear-now, .lift-now { animation: none; }
   .pen, .pen-fade { transition: none; }

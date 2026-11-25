@@ -1,6 +1,8 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { nav } from "@/lib/content";
 import { Close, Menu } from "./Icons";
@@ -9,6 +11,8 @@ import LiveCta from "./LiveCta";
 export default function Header() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
+  const pathname = usePathname();
+  const isCurrent = (href) => !href.includes("#") && pathname?.startsWith(href);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8);
@@ -33,7 +37,7 @@ export default function Header() {
       }`}
     >
       <div className="mx-auto flex h-[var(--header-h)] max-w-[1320px] items-center justify-between gap-6 px-4 sm:px-6 lg:px-10">
-        <a href="#top" className="shrink-0" aria-label="BSAC home">
+        <Link href="/" className="shrink-0" aria-label="BSAC home">
           <Image
             src="/brand/logo-ink.png"
             alt="BSA. Business Strategy and Analytics Club, MNNIT"
@@ -42,15 +46,19 @@ export default function Header() {
             priority
             className="h-10 w-auto sm:h-11"
           />
-        </a>
+        </Link>
 
         <nav aria-label="Primary" className="hidden lg:block">
-          <ul className="flex items-center gap-8 font-cond text-[15px] font-semibold uppercase tracking-[0.14em]">
+          <ul className="flex items-center gap-5 font-cond text-[15px] xl:gap-8 font-semibold uppercase tracking-[0.14em]">
             {nav.map((item) => (
               <li key={item.href}>
-                <a href={item.href} className="mark-hover pb-0.5 text-ink no-underline">
+                <Link
+                  href={item.href}
+                  aria-current={isCurrent(item.href) ? "page" : undefined}
+                  className={`mark-hover pb-0.5 text-ink no-underline ${isCurrent(item.href) ? "!bg-[length:100%_0.32em]" : ""}`}
+                >
                   {item.label}
-                </a>
+                </Link>
               </li>
             ))}
           </ul>
@@ -84,19 +92,22 @@ export default function Header() {
         id="mobile-nav"
         aria-label="Mobile"
         className={`overflow-hidden border-t border-rule transition-[max-height,opacity] duration-300 ease-out lg:hidden ${
-          open ? "max-h-96 opacity-100" : "pointer-events-none max-h-0 border-transparent opacity-0"
+          open ? "max-h-[28rem] opacity-100" : "pointer-events-none max-h-0 border-transparent opacity-0"
         }`}
       >
         <ul className="px-4 py-3 sm:px-6">
           {nav.map((item) => (
             <li key={item.href} className="border-b border-rule last:border-0">
-              <a
+              <Link
                 href={item.href}
                 onClick={() => setOpen(false)}
-                className="block py-3.5 font-display text-2xl font-extrabold tracking-tight text-ink no-underline"
+                aria-current={isCurrent(item.href) ? "page" : undefined}
+                className={`block py-3.5 font-display text-2xl font-extrabold tracking-tight no-underline ${
+                  isCurrent(item.href) ? "text-marker-deep" : "text-ink"
+                }`}
               >
                 {item.label}
-              </a>
+              </Link>
             </li>
           ))}
         </ul>
