@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import { club, nav } from "@/lib/content";
 import { ArrowUpRight, Instagram, LinkedIn, Tree } from "./Icons";
 import { Circled } from "./Marks";
@@ -71,10 +72,8 @@ export default function Closing() {
 
         <div className="mt-16 flex flex-wrap items-center justify-between gap-3 border-t border-rule pt-6 text-sm text-ink-3">
           <p>© {"2026"} Business Strategy and Analytics Club, MNNIT Allahabad</p>
-          <a
-            href="https://www.linkedin.com/in/ayushtiwarimnnit/"
-            target="_blank"
-            rel="noopener noreferrer"
+          <Link
+            href="/#web-team"
             className="group inline-flex items-center gap-2 font-hand text-lg text-ink-2 no-underline"
             data-ink
           >
@@ -91,8 +90,8 @@ export default function Closing() {
                 strokeLinejoin="round"
               />
             </svg>
-            by <span className="mark-hover font-bold text-ink">Ayush Tiwari</span>
-          </a>
+            by <span className="mark-hover font-bold text-ink">BSAC Web Team</span>
+          </Link>
         </div>
       </div>
     </footer>
